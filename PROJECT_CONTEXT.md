@@ -8,7 +8,9 @@ Verified 163 core bundles, 1,673 core IDs and seven cap overrides on both profil
 
 ## Local test installation — 2026-12-14
 
-The Steam installation now contains the manual 2.0.0 core, Level Cap 33, BepInEx 5.4.23.6 Windows x64 and TNCP.AbilityTree 2.0.0. The profile enables both local folders and disables Workshop items 1523301897 and 2069852198. The installation matched 279 staged files. The managed reader opened 164 installed bundles. No full launch or interactive test has been performed on the active installation.
+The Steam installation contains the manual 2.0.0 core, Level Cap 33, BepInEx 5.4.23.6 Windows x64 and TNCP.AbilityTree 2.0.0. The installation matched 279 staged files. The managed reader opened 164 installed bundles.
+
+After the maintainer removed the old Workshop subscriptions, a fresh Steam launch detected zero subscriptions and enabled only the two local mods. BepInEx logged the ability tree plugin starting. No bundle load failures appeared in the startup log. The rendered interface, combat in Real-Time with Pause and Turn-Based Mode, and switching modes still need interactive verification.
 
 The sibling workspace folder ../Deployment/2026-12-14-TNCP-2.0.0/ holds the prior profile, save backups, file hashes and deployment record. Keep those private and outside Git.
 

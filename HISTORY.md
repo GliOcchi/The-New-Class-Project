@@ -18,3 +18,9 @@
 - Before deployment the game was closed, the mod configuration had no entries, and neither a local override nor a loader was present. Backed up the existing configuration and all 14 files in the saved game folder, including seven campaign saves, outside Git.
 - Installed the verified manual core and optional cap under override, plus the Windows x64 loader and only the TNCP ability tree plugin. The game's ModConfiguration type read back both local entries enabled and the two Steam IDs disabled. No Workshop folder or subscription was changed.
 - Rechecked 279 installed hashes, 495 Workshop files and the original saves. GameDataBundle.LoadJson read 1,673 core objects and seven optional overrides at their final paths. Removed only the temporary staging tree. The live Steam launch, rendered interface and gameplay remain for the maintainer's test.
+
+## 2026-12-14 — first Steam launches and Workshop conflict
+
+- The first launch raised a Steamworks initialization exception while resolving a stored Workshop path. The game rediscovered both subscriptions and rewrote the profile with all four mods enabled. The old 1.61 Stiletto bundle failed on RecoveryMultiplier. This session cannot establish either combat mode's compatibility.
+- The maintainer disabled the old mods manually. Subscriptions then dropped from two to zero. All 495 files in the supplied original folders matched their pre-install Workshop hashes, and all 279 deployed files still matched the payload.
+- On a fresh launch, Player.log reported zero subscribed items and two enabled mods. The profile listed only the local core and Level Cap 33. BepInEx reported TNCP.AbilityTree starting. The previous bundle error did not recur during startup. Actual UI rendering and combat remain unverified.
