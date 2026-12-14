@@ -167,7 +167,7 @@ def update_text(bundles, vanilla, tables, og, base):
     abilities[406000580] = (
         "Train the following modal abilities separately at Power Levels 2, 3 and 6. "
         "Activate one modal per group at a time.\n\n"
-        "<b>Attacking with a weapon without its proficiency incurs -15 Accuracy.</b>", "")
+        "<b>By default, attacking without the matching proficiency incurs -15 Accuracy.</b>", "")
     abilities[406000587] = ("Forgo this proficiency point without learning a weapon proficiency.", "")
     abilities[2192] = ("<b>Bonus</b>\nFrenzy grants Tenacious and Hardy and converts 30% of melee weapon "
                        "Hits to Crits.\n\n<b>Penalty</b>\nFrenzy inflicts Confused and periodic Raw damage. "
@@ -221,7 +221,7 @@ def update_text(bundles, vanilla, tables, og, base):
         elif kind == "GenericAbility":
             if name == "Unproficient_Weapon":
                 component["Description"] = 406000627
-                abilities[406000627] = ("Attacking without the corresponding weapon proficiency incurs -15 Accuracy.", "")
+                abilities[406000627] = ("By default, attacking without the matching proficiency incurs -15 Accuracy.", "")
             if name == "Paladin_Inquisitor":
                 component.update(DisplayName=22760000, Description=37380000,
                                  UpgradeDescriptions=[{"String": 22770000}])
@@ -310,10 +310,11 @@ def update_text(bundles, vanilla, tables, og, base):
         number = preview["Description"]
         old = abilities[number][0]
         links = old[old.index("<link="):].strip()
-        abilities[number] = ("At Power Level 5 this background automatically grants both passives.\n\n" + links, "")
+        abilities[number] = ("By default, this background grants both passives at Power Level 5. "
+                             "With Background Bonus Passives off, each costs an ability point.\n\n" + links, "")
         gui_id = c["DescriptionText"]
         gui[gui_id] = (gui[gui_id][0].replace("This character background autogrants these passives:",
-                                              "At Power Level 5 this background grants both passives."), "")
+                                              "By default, this background grants both passives at Power Level 5."), "")
     aliases = {"DeadfireArchipelago": "Deadfire", "IxamitlPlains": "Ixamitl",
                "TheLivingLands": "LivingLands", "TheWhiteThatWends": "WhiteThatWends"}
     for name, c in cultures.items():

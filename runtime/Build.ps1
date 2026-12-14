@@ -8,7 +8,8 @@ $sdk = @(dotnet --list-sdks | Where-Object { $_ -match '^\d+\.\d+\.\d+ ' })[-1]
 if ($sdk -notmatch '^(\S+) \[(.+)\]$') { throw 'Install .NET SDK 8 or later.' }
 $compiler = Join-Path $Matches[2] "$($Matches[1])\Roslyn\bincore\csc.dll"
 $references = foreach ($name in @('mscorlib', 'System', 'System.Core', 'UnityEngine', 'UnityEngine.CoreModule',
-        'UnityEngine.UI', 'Assembly-CSharp', 'Assembly-CSharp-firstpass', 'OEICommon', 'OEIFormats')) {
+        'UnityEngine.UI', 'UnityEngine.PhysicsModule', 'UnityEngine.TextRenderingModule', 'UnityEngine.UIModule',
+        'Assembly-CSharp', 'Assembly-CSharp-firstpass', 'OEICommon', 'OEIFormats', 'Newtonsoft.Json')) {
     '-reference:' + (Resolve-Path -LiteralPath (Join-Path $GameData "Managed\$name.dll")).Path
 }
 $expected = @{
@@ -25,6 +26,7 @@ foreach ($file in $expected.Keys | Sort-Object) {
 $out = Join-Path $PSScriptRoot '..\build\runtime\BepInEx\plugins\TNCP.AbilityTree'
 [void][System.IO.Directory]::CreateDirectory($out)
 $dll = Join-Path $out 'TNCP.AbilityTree.dll'
-dotnet $compiler -noconfig -nostdlib -nologo -target:library -optimize+ -deterministic+ -warnaserror+ "-out:$dll" @references (Join-Path $PSScriptRoot 'AbilityTree.cs')
+$sources = 'AbilityTree.cs','Settings.cs','OptionsMenu.cs','SaveLevels.cs' | ForEach-Object { Join-Path $PSScriptRoot $_ }
+dotnet $compiler -noconfig -nostdlib -nologo -target:library -optimize+ -deterministic+ -warnaserror+ "-out:$dll" @references @sources
 if ($LASTEXITCODE -ne 0) { throw 'Ability tree compilation failed.' }
 Get-FileHash -LiteralPath $dll -Algorithm SHA256

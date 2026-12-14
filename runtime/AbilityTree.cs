@@ -9,11 +9,11 @@ using Game.UI;
 using HarmonyLib;
 using UnityEngine;
 
-[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyVersion("2.1.0.0")]
 
 namespace TNCP
 {
-    [BepInPlugin(Id, "The New Class Project - Ability Tree", "2.0.1")]
+    [BepInPlugin(Id, "The New Class Project - Settings and Ability Tree", "2.1.0")]
     [BepInProcess("PillarsOfEternityII.exe")]
     public sealed class AbilityTree : BaseUnityPlugin
     {
@@ -30,13 +30,14 @@ namespace TNCP
 
         private void Awake()
         {
+            instance = this;
+            Settings.Start(Config, Logger, harmony);
             var target = AccessTools.DeclaredMethod(typeof(UICharacterAbilityTreeGetter), "ReloadTrees", Type.EmptyTypes);
             if (target == null || target.ReturnType != typeof(void) || target.IsStatic)
             {
                 Logger.LogWarning("Unsupported ability tree. Leaving the native layout unchanged.");
                 return;
             }
-            instance = this;
             harmony.Patch(target, prefix: new HarmonyMethod(typeof(AbilityTree), nameof(BeforeReload)),
                          postfix: new HarmonyMethod(typeof(AbilityTree), nameof(AfterReload)));
             Logger.LogInfo("Watching the ability selection window for crowded trees.");
@@ -96,7 +97,7 @@ namespace TNCP
 
         private static void AfterReload(UICharacterAbilityTreeGetter __instance)
         {
-            if (!instance || instance.failed) return;
+            if (!instance || instance.failed || !Settings.AutoScale) return;
             try
             {
                 var next = __instance.ParentTable;
@@ -117,7 +118,7 @@ namespace TNCP
         {
             // A class change can rebuild three trees and reposition the table
             // several times. Observe their final bounds once without rebuilding.
-            if (queued || failed || !isActiveAndEnabled || !table || !table.isActiveAndEnabled) return;
+            if (queued || failed || !Settings.AutoScale || !isActiveAndEnabled || !table || !table.isActiveAndEnabled) return;
             queued = true;
             StartCoroutine(AfterLayout());
         }
@@ -126,7 +127,7 @@ namespace TNCP
         {
             yield return new WaitForEndOfFrame();
             queued = false;
-            if (!table || !table.isActiveAndEnabled) yield break;
+            if (!table || !table.isActiveAndEnabled || !Settings.AutoScale) yield break;
             try { Fit(); }
             catch (Exception e) { StopFitting(e); }
             finally { nodes.Clear(); }

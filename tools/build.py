@@ -36,10 +36,10 @@ def build():
     restore.narrow_tables(main, vanilla)
     cap = {LEVELS: main.pop(LEVELS)}
     manifest = read(NEW / "manifest.json")
-    manifest.update(ModVersion="2.0.0", SupportedGameVersion={"Min": "5.1.0", "Max": "5.1.0"},
+    manifest.update(ModVersion="2.1.0", SupportedGameVersion={"Min": "5.1.0", "Max": "5.1.0"},
                     Url="https://github.com/GliOcchi/The-New-Class-Project",
-                    Description={"en": "Expanded classes, backgrounds, prestige abilities and spells. Train 93 equipment modals across 31 proficiencies. Level Cap 33 is a separate optional module."})
-    optional = {**manifest, "Title": {"en": CAP}, "SteamItemID": 0,
+                    Description={"en": "Expanded classes, backgrounds, spells and proficiencies. The optional BepInEx plugin adds TNCP Settings to the Mod Manager."})
+    optional = {**manifest, "ModVersion": "2.0.0", "Title": {"en": CAP}, "SteamItemID": 0,
                 "Description": {"en": "Optional level 33 progression for The New Class Project. Includes class power, spell slots, Empower and proficiency point progression."}}
     BUILD.mkdir(exist_ok=True)
     # Python 3.13+ private temp ACLs survive rename on Windows and can prevent
