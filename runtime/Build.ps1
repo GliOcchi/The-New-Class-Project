@@ -8,7 +8,7 @@ $sdk = @(dotnet --list-sdks | Where-Object { $_ -match '^\d+\.\d+\.\d+ ' })[-1]
 if ($sdk -notmatch '^(\S+) \[(.+)\]$') { throw 'Install .NET SDK 8 or later.' }
 $compiler = Join-Path $Matches[2] "$($Matches[1])\Roslyn\bincore\csc.dll"
 $references = foreach ($name in @('mscorlib', 'System', 'System.Core', 'UnityEngine', 'UnityEngine.CoreModule',
-        'Assembly-CSharp', 'Assembly-CSharp-firstpass', 'OEICommon', 'OEIFormats')) {
+        'UnityEngine.UI', 'Assembly-CSharp', 'Assembly-CSharp-firstpass', 'OEICommon', 'OEIFormats')) {
     '-reference:' + (Resolve-Path -LiteralPath (Join-Path $GameData "Managed\$name.dll")).Path
 }
 $expected = @{

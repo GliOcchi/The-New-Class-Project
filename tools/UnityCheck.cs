@@ -136,6 +136,47 @@ public sealed class UnityCheck : BaseUnityPlugin {
             core.AllClassLevelData[classes[i]].ClassLevel = 0;
         }
         log.WriteLine("RequirementsMet: " + trained + " modal rows, " + grants + " background/class combinations.");
+        ProficiencyButtons(data.Values.OfType<BaseProgressionTableAppendGameData>()
+            .Single(t => t.DebugName == "TNCP_NoProficiency"), log);
+    }
+
+    static void ProficiencyButtons(BaseProgressionTableAppendGameData skip, StreamWriter log) {
+        // Exercise the installed UI types without loading a scene or a player save.
+        var plugin = BepInEx.Bootstrap.Chainloader.PluginInfos["gliocchi.tncp.abilitytree"].Instance.GetType();
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var filter = plugin.GetMethod("BeforeProficiencyButton", flags);
+        var marker = plugin.GetMethod("SkipAbility", flags);
+        var host = new GameObject("ProficiencyTest");
+        host.SetActive(false);
+        var grid = host.AddComponent<Game.UI.UICharacterCreationWeaponProficiencyPopulator>();
+        var manager = host.AddComponent<Game.UI.UICharacterCreationManager>();
+        var singleton = typeof(Game.UI.UICharacterCreationManager).BaseType.GetField("s_instance", flags);
+        var previous = singleton.GetValue(null);
+        try {
+            singleton.SetValue(null, manager);
+            var core = new CharacterStats.CoreData { CharacterLevel = 1, IsPartyMember = true, IsPlayerCharacter = true };
+            manager.ActiveCharacter = new Game.UI.CharacterCreationCharacter { CoreData = core };
+            grid.Style = Game.UI.UICharacterCreationUnlockCategoryPopulator.Style.All;
+            var rows = skip.BaseTable.GetAbilities();
+            var normal = rows.Where(r => !r.AddAbility.DebugName.StartsWith("WeaponProficiency_None")).ToArray();
+            if (normal.Length != 31 || rows.Count != 34) throw new Exception("Proficiency row count " + rows.Count);
+            foreach (var row in normal) {
+                if (!(bool)filter.Invoke(null,new object[]{grid,row}) || marker.Invoke(null,new object[]{row}) != null)
+                    throw new Exception("Native proficiency changed: " + row.AddAbility.DebugName);
+            }
+            for (int i = 0; i < 6; i++) {
+                var shown = skip.AbilityUnlocks.Where(r => (bool)filter.Invoke(null,new object[]{grid,r})).Single();
+                if (shown.AddAbilityID != skip.AbilityUnlocks[i % 3].AddAbilityID ||
+                    !object.ReferenceEquals(marker.Invoke(null,new object[]{shown}), shown.AddAbility))
+                    throw new Exception("Wrong skip button or label source at " + i);
+                core.KnownUnlockables.RemoveAll(a => a.ID == shown.RemoveAbilityID);
+                core.KnownUnlockables.Add(shown.AddAbility);
+            }
+            log.WriteLine("Proficiency grid: 31 native buttons unchanged, one eligible skip and correct label source over 6 choices.");
+        } finally {
+            singleton.SetValue(null,previous);
+            UnityEngine.Object.Destroy(host);
+        }
     }
 
     static Transform Child(Transform parent, string name, float x) {

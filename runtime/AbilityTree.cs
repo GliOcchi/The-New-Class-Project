@@ -4,15 +4,16 @@ using System.Collections.Generic;
 using System.Reflection;
 using BepInEx;
 using Game;
+using Game.GameData;
 using Game.UI;
 using HarmonyLib;
 using UnityEngine;
 
-[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
 
 namespace TNCP
 {
-    [BepInPlugin(Id, "The New Class Project - Ability Tree", "2.0.0")]
+    [BepInPlugin(Id, "The New Class Project - Ability Tree", "2.0.1")]
     [BepInProcess("PillarsOfEternityII.exe")]
     public sealed class AbilityTree : BaseUnityPlugin
     {
@@ -39,6 +40,49 @@ namespace TNCP
             harmony.Patch(target, prefix: new HarmonyMethod(typeof(AbilityTree), nameof(BeforeReload)),
                          postfix: new HarmonyMethod(typeof(AbilityTree), nameof(AfterReload)));
             Logger.LogInfo("Watching the ability selection window for crowded trees.");
+
+            var clone = AccessTools.DeclaredMethod(typeof(UICharacterCreationWeaponProficiencyPopulator),
+                                                   "CreateClone", new[] { typeof(UnlockableAbility) });
+            var refresh = AccessTools.DeclaredMethod(typeof(UICharacterProficiencyLine), "Refresh", Type.EmptyTypes);
+            if (clone == null || clone.IsStatic || clone.ReturnType != typeof(void) ||
+                refresh == null || refresh.IsStatic || refresh.ReturnType != typeof(void))
+            {
+                Logger.LogWarning("Unsupported proficiency window. Keeping its native buttons and labels.");
+                return;
+            }
+            harmony.Patch(clone, prefix: new HarmonyMethod(typeof(AbilityTree), nameof(BeforeProficiencyButton)));
+            harmony.Patch(refresh, postfix: new HarmonyMethod(typeof(AbilityTree), nameof(AfterProficiencyLabel)));
+            Logger.LogInfo("Filtering inactive No Proficiency buttons and correcting the selection summary.");
+        }
+
+        // Only the three skip rows in the restored tables use this inert effect.
+        // Large Shield itself and other mods' proficiency effects must stay native.
+        private static readonly Guid SkipMarker = new Guid("1accc1df-3a42-508d-9afa-f5439086e0b7");
+
+        private static GenericAbilityGameData SkipAbility(UnlockableAbility row)
+        {
+            var ability = row?.AddAbility as GenericAbilityGameData;
+            var effects = ability?.StatusEffects;
+            return effects != null && effects.Count == 1 && effects[0]?.ID == SkipMarker ? ability : null;
+        }
+
+        private static bool BeforeProficiencyButton(UICharacterCreationWeaponProficiencyPopulator __instance,
+                                                    UnlockableAbility __0)
+        {
+            // Style.All creates even disabled buttons. Filter before grid navigation
+            // is built, using the same eligibility check as the native button.
+            if (__instance.Style != UICharacterCreationUnlockCategoryPopulator.Style.All ||
+                SkipAbility(__0) == null) return true;
+            var manager = UICharacterCreationManager.Instance;
+            var core = manager ? manager.ActiveCharacter?.CoreData : null;
+            return core == null || (!core.KnownUnlockables.Contains(__0.AddAbility) && __0.RequirementsMet(core));
+        }
+
+        private static void AfterProficiencyLabel(UICharacterProficiencyLine __instance)
+        {
+            // Native Refresh uses the shield grid key as the summary text.
+            var skip = SkipAbility(__instance.SelectedObject);
+            if (skip != null && __instance.Name) __instance.Name.text = skip.GetDisplayName();
         }
 
         private static void BeforeReload(UICharacterAbilityTreeGetter __instance)

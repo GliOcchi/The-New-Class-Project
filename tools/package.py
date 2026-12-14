@@ -50,7 +50,8 @@ def package():
     RELEASE.mkdir(exist_ok=True)
     report = {}
     for label, files in manifests.items():
-        filename = RELEASE / f"TNCP-2.0.0-{label}.7z"
+        version = "2.0.1" if label == "Ability-Tree" else "2.0.0"
+        filename = RELEASE / f"TNCP-{version}-{label}.7z"
         stage = RELEASE / (uuid4().hex + ".7z")
         expected = {name:digest(path) for name,path in files.items()}
         with py7zr.SevenZipFile(stage, mode="x") as archive:

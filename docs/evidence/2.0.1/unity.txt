@@ -1,0 +1,52 @@
+Unity 2019.4.41f1 official files 115 objects 30226
+PT_Barbarian 259 rows 93 modals
+PT_Chanter 284 rows 93 modals
+PT_Cipher 252 rows 93 modals
+PT_Druid 329 rows 93 modals
+PT_Fighter 240 rows 93 modals
+PT_Monk 233 rows 93 modals
+PT_Paladin 284 rows 93 modals
+PT_Priest 365 rows 93 modals
+PT_Ranger 303 rows 93 modals
+PT_Rogue 257 rows 93 modals
+PT_Wizard 314 rows 93 modals
+Objects 31579 level cap 20
+level=20 multi=False PL=9 XP=190000 Empower=3 Proficiencies=1 Druid=17 Priest=17 Wizard=17
+level=20 multi=True PL=7 XP=190000 Empower=3 Proficiencies=1 Druid=13 Priest=13 Wizard=13
+Tester 11 classes 29 backgrounds
+RequirementsMet: 1023 modal rows, 1914 background/class combinations.
+Proficiency grid: 31 native buttons unchanged, one eligible skip and correct label source over 6 choices.
+PT_Barbarian 259 rows 93 modals
+PT_Chanter 284 rows 93 modals
+PT_Cipher 252 rows 93 modals
+PT_Druid 329 rows 93 modals
+PT_Fighter 240 rows 93 modals
+PT_Monk 233 rows 93 modals
+PT_Paladin 284 rows 93 modals
+PT_Priest 365 rows 93 modals
+PT_Ranger 303 rows 93 modals
+PT_Rogue 257 rows 93 modals
+PT_Wizard 314 rows 93 modals
+Objects 31579 level cap 33
+level=20 multi=False PL=10 XP=190000 Empower=3 Proficiencies=0 Druid=18 Priest=18 Wizard=18
+level=21 multi=False PL=11 XP=210000 Empower=3 Proficiencies=1 Druid=18 Priest=18 Wizard=18
+level=30 multi=False PL=15 XP=435000 Empower=3 Proficiencies=0 Druid=18 Priest=18 Wizard=18
+level=33 multi=False PL=17 XP=528000 Empower=3 Proficiencies=1 Druid=18 Priest=18 Wizard=18
+level=20 multi=True PL=7 XP=190000 Empower=3 Proficiencies=0 Druid=13 Priest=13 Wizard=13
+level=21 multi=True PL=7 XP=210000 Empower=3 Proficiencies=1 Druid=13 Priest=13 Wizard=13
+level=30 multi=True PL=10 XP=435000 Empower=3 Proficiencies=0 Druid=18 Priest=18 Wizard=18
+level=33 multi=True PL=11 XP=528000 Empower=3 Proficiencies=1 Druid=18 Priest=18 Wizard=18
+Tester 11 classes 29 backgrounds
+RequirementsMet: 1023 modal rows, 1914 background/class combinations.
+Proficiency grid: 31 native buttons unchanged, one eligible skip and correct label source over 6 choices.
+Synthetic Unity grid 12 divider=False ratio=1
+Synthetic Unity grid 12 divider=True ratio=1
+Synthetic Unity grid 20 divider=False ratio=1
+Synthetic Unity grid 20 divider=True ratio=0,8446823
+Synthetic Unity grid 21 divider=False ratio=0,9759873
+Synthetic Unity grid 21 divider=True ratio=0,8043312
+Synthetic Unity grid 31 divider=False ratio=0,6604742
+Synthetic Unity grid 31 divider=True ratio=0,5443104
+Synthetic Unity grid 45 divider=False ratio=0,4546884
+Synthetic Unity grid 45 divider=True ratio=0,3747181
+PASS

@@ -1,0 +1,5 @@
+[Message:   BepInEx] BepInEx 5.4.23.6 - PillarsOfEternityII (14/12/2026 06:32:33)
+[Info   :   BepInEx] Loading [The New Class Project - Ability Tree 2.0.1]
+[Info   :The New Class Project - Ability Tree] Watching the ability selection window for crowded trees.
+[Info   :The New Class Project - Ability Tree] Filtering inactive No Proficiency buttons and correcting the selection summary.
+[Info   :   BepInEx] Loading [TNCP local validation 1.0.0]
