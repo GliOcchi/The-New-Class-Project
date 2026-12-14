@@ -1,0 +1,355 @@
+{
+  "official_ids": 30226,
+  "official_files": 115,
+  "assembly_sha256": "f2efcf5fb9651fe61eba85aac6304883be064c35bd76bf473cb935745d470a98",
+  "profiles": {
+    "The New Class Project": {
+      "core_files": 163,
+      "core_objects": 1673,
+      "optional_objects": 7,
+      "combined_ids": 1680,
+      "rows": 3301,
+      "external_ids": 8,
+      "graph_edges": 22613,
+      "overrides": 327,
+      "proficiencies": {
+        "groups": {
+          "MG_Melee": 42,
+          "MG_Ranged": 30,
+          "MG_Secondary": 21
+        },
+        "training_rows": 1023,
+        "class_combinations": 66,
+        "equipment_markers": 31,
+        "whip_variants": 16,
+        "repair_recipes": 6,
+        "skip_sequence": 6
+      },
+      "classes": {
+        "esc_spells": 31,
+        "talents": 9,
+        "item_hooks": 3,
+        "ring_bonuses": 9,
+        "shadow_grants": 7,
+        "companion_upgrades": 4,
+        "new_priest_unlocks": 7,
+        "umbral_pl1_to_9_grants": 5
+      },
+      "assets": {
+        "errors": [],
+        "warnings": [],
+        "atlases": {
+          "SpellAbilityIcons": {
+            "native_keys": 884,
+            "custom_keys": 57,
+            "transparent_sprites": 12,
+            "dimensions": [
+              473,
+              257
+            ]
+          },
+          "ItemIcons": {
+            "native_keys": 1683,
+            "custom_keys": 10,
+            "transparent_sprites": 10,
+            "dimensions": [
+              346,
+              201
+            ]
+          }
+        },
+        "strings": {
+          "abilities": 761,
+          "afflictions": 3,
+          "characters": 2,
+          "cyclopedia": 47,
+          "factions": 7,
+          "gui": 105,
+          "itemmods": 18,
+          "items": 53,
+          "recipes": 8,
+          "statuseffects": 18
+        },
+        "translations": {
+          "fr": {
+            "abilities": 29,
+            "gui": 3,
+            "items": 10
+          },
+          "it": {
+            "abilities": 83,
+            "afflictions": 1,
+            "cyclopedia": 1,
+            "gui": 2,
+            "itemmods": 1,
+            "items": 20,
+            "statuseffects": 3
+          }
+        },
+        "vanilla_overrides": {
+          "abilities": [
+            692,
+            941,
+            1041,
+            1139,
+            2192,
+            2196,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2431,
+            2432,
+            2433,
+            2434,
+            2435,
+            2436,
+            2437,
+            2438,
+            2439,
+            2440,
+            2441,
+            2442,
+            2443,
+            2444,
+            2445,
+            2446,
+            2447,
+            2448,
+            2449,
+            2450,
+            2451,
+            2456,
+            2499,
+            2501,
+            2503,
+            2519,
+            2521,
+            2523,
+            2529,
+            2530,
+            2531,
+            2532,
+            2534,
+            2538,
+            2582,
+            2584,
+            2586,
+            2588,
+            2590,
+            2592,
+            2594,
+            2596,
+            2598,
+            2600,
+            2602,
+            2604,
+            2606,
+            2647,
+            2730,
+            2755,
+            2756,
+            2789,
+            3270,
+            3271,
+            3803,
+            4379
+          ],
+          "afflictions": [],
+          "characters": [],
+          "cyclopedia": [
+            762
+          ],
+          "factions": [],
+          "gui": [
+            467,
+            468,
+            2814,
+            3627
+          ],
+          "itemmods": [],
+          "items": [],
+          "recipes": [],
+          "statuseffects": [
+            548
+          ]
+        }
+      },
+      "unexplained_references": 0,
+      "duplicate_guids": 0,
+      "orphan_candidates": 33
+    },
+    "Workshop": {
+      "core_files": 163,
+      "core_objects": 1673,
+      "optional_objects": 7,
+      "combined_ids": 1680,
+      "rows": 3301,
+      "external_ids": 8,
+      "graph_edges": 22613,
+      "overrides": 327,
+      "proficiencies": {
+        "groups": {
+          "MG_Melee": 42,
+          "MG_Ranged": 30,
+          "MG_Secondary": 21
+        },
+        "training_rows": 1023,
+        "class_combinations": 66,
+        "equipment_markers": 31,
+        "whip_variants": 16,
+        "repair_recipes": 6,
+        "skip_sequence": 6
+      },
+      "classes": {
+        "esc_spells": 31,
+        "talents": 9,
+        "item_hooks": 3,
+        "ring_bonuses": 9,
+        "shadow_grants": 7,
+        "companion_upgrades": 4,
+        "new_priest_unlocks": 7,
+        "umbral_pl1_to_9_grants": 5
+      },
+      "assets": {
+        "errors": [],
+        "warnings": [],
+        "atlases": {
+          "SpellAbilityIcons": {
+            "native_keys": 884,
+            "custom_keys": 0
+          },
+          "ItemIcons": {
+            "native_keys": 1683,
+            "custom_keys": 0
+          }
+        },
+        "strings": {
+          "abilities": 761,
+          "afflictions": 3,
+          "characters": 2,
+          "cyclopedia": 47,
+          "factions": 7,
+          "gui": 105,
+          "itemmods": 18,
+          "items": 53,
+          "recipes": 8,
+          "statuseffects": 18
+        },
+        "translations": {
+          "fr": {
+            "abilities": 29,
+            "gui": 3,
+            "items": 10
+          },
+          "it": {
+            "abilities": 83,
+            "afflictions": 1,
+            "cyclopedia": 1,
+            "gui": 2,
+            "itemmods": 1,
+            "items": 20,
+            "statuseffects": 3
+          }
+        },
+        "vanilla_overrides": {
+          "abilities": [
+            692,
+            941,
+            1041,
+            1139,
+            2192,
+            2196,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2431,
+            2432,
+            2433,
+            2434,
+            2435,
+            2436,
+            2437,
+            2438,
+            2439,
+            2440,
+            2441,
+            2442,
+            2443,
+            2444,
+            2445,
+            2446,
+            2447,
+            2448,
+            2449,
+            2450,
+            2451,
+            2456,
+            2499,
+            2501,
+            2503,
+            2519,
+            2521,
+            2523,
+            2529,
+            2530,
+            2531,
+            2532,
+            2534,
+            2538,
+            2582,
+            2584,
+            2586,
+            2588,
+            2590,
+            2592,
+            2594,
+            2596,
+            2598,
+            2600,
+            2602,
+            2604,
+            2606,
+            2647,
+            2730,
+            2755,
+            2756,
+            2789,
+            3270,
+            3271,
+            3803,
+            4379
+          ],
+          "afflictions": [],
+          "characters": [],
+          "cyclopedia": [
+            762
+          ],
+          "factions": [],
+          "gui": [
+            467,
+            468,
+            2814,
+            3627
+          ],
+          "itemmods": [],
+          "items": [],
+          "recipes": [],
+          "statuseffects": [
+            548
+          ]
+        }
+      },
+      "unexplained_references": 0,
+      "duplicate_guids": 0,
+      "orphan_candidates": 33
+    }
+  }
+}

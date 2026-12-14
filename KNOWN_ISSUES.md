@@ -1,0 +1,10 @@
+# Known issues and release gates
+
+- The optional tree plugin passed geometry tests in Unity, including native node components on synthetic grids. It has not been viewed in the real selection window. Dense trees can shrink substantially. With the plugin disabled, wide trees can still displace passives. Check labels, edge nodes, connectors, mouse hit targets and controller selection.
+- Workshop staging uses native small icons. The manual profile supplies all 67 custom atlas keys. The actual Steam subscription and rendered atlas textures remain unverified.
+- Pistol Whip uses the game's summoned weapon slots. Toggle it off before swapping. New guards address nested summons and cleanup. They have not been proven to fix an already locked character or every interruption.
+- No campaign, manual UI, combat, save migration, merchant restock or retraining result is claimed. Check resource use, equipped-passive stacking, dual wielding, summoned weapons and persistent effects in both modes. Shared pet/owner passives follow the official identity convention and need testing on both recipients.
+- All 29 recoverable NEW bundle tails were empty openers. The independent v4.0 source archives were unavailable for an exhaustive omission check. Upstream pages, OG, NEW, their references and installed exports were compared. A missing object with no inbound reference could still escape detection.
+- The graph flags 33 ability or effect definitions without direct incoming mod references or text links. These include preview roots, dormant variants and unused effects. They were retained for review. Do not activate them solely because they are unreferenced.
+- The current game and all installed official exports were targeted. The optional cap leaves vanilla point awards and XP logic in place except for the supplied progression arrays. A real level-up, respec and save cycle is pending. Check old saves before continuing a campaign.
+- Other mods, legacy 5.0, DLC subsets, translations beyond partial French and Italian, and the scope of contributor permissions for a public update remain open. Do not distribute this build yet.

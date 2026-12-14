@@ -392,4 +392,3 @@ def validate(bundles, vanilla):
     return {"esc_spells": spells, "talents": 9, "item_hooks": 3, "ring_bonuses": 9,
             "shadow_grants": len(shadow), "companion_upgrades": len(PET_UPGRADES),
             "new_priest_unlocks": len(PRIEST_UNLOCKS), "umbral_pl1_to_9_grants": len(UMBRAL_GRANTS)}
-
