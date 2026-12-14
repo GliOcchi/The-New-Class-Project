@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — 2.1.0 private build
+
+- Added TNCP Settings to the main menu's Mod Manager with six controls, English hover help, Apply, Back and Restore Defaults.
+- Separated paid background passives from free grants and weapon modal training from the accuracy penalty. Added an auto scaling switch. The default progression is unchanged.
+- Connected Level Cap 33 to its existing mod entry. Lowering the limit through this menu checks local party records and requires confirmation. Updated background and penalty text to describe the default rules.
+- Added a separate Workshop companion archive for the plugin and cap. The official BepInEx loader remains a separate installation. No upload was made.
+
 ## 2026-12-14 — Ability Tree 2.0.1 private build
 
 - Filtered the two inactive No Proficiency buttons from the all-weapons grid. The selection summary uses the localized skip name instead of the shield category. Core data, proficiency points, saves and the cap are unchanged.

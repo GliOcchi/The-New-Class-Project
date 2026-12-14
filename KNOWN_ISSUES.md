@@ -1,7 +1,10 @@
 # Known issues and release gates
 
+- The new [settings screen](docs/SETTINGS.md) passed an isolated Unity fixture. The rendered page, controller focus, native cap persistence, actual combat and live retraining need interactive tests. Settings are global. Changing a grant does not migrate previously learned abilities.
+- The cap check recognizes local version 2 class records in party data. It cannot establish safety for unreadable, offline or newly imported saves. The separate stock Mod Manager checkbox bypasses the check.
+
 - The maintainer reported that the initial Wizard and multiclass tree checks passed with 2.0.0. Dense trees can shrink substantially. With the plugin disabled, wide trees can still displace passives. Check labels, edge nodes, connectors, mouse hit targets and controller selection.
-- Without plugin 2.0.1, the grid can display two disabled No Proficiency entries alongside the usable one, and the summary can say Large Shield after a skip. The marker has no proficiency effect. The updated button filter passed isolated tests. Check the rendered summary and navigation after restarting.
+- Without plugin 2.0.1 or later, the grid can display two disabled No Proficiency entries alongside the usable one, and the summary can say Large Shield after a skip. The marker has no proficiency effect. The updated button filter passed isolated tests. Check the rendered summary and navigation after restarting.
 - Workshop staging uses native small icons. The manual profile supplies all 67 custom atlas keys. The actual Steam subscription and rendered atlas textures remain unverified.
 - Pistol Whip uses the game's summoned weapon slots. Toggle it off before swapping. New guards address nested summons and cleanup. They have not been proven to fix an already locked character or every interruption.
 - Campaign, combat, save migration, merchant restock and retraining remain unverified. Check resource use, equipped-passive stacking, dual wielding, summoned weapons and persistent effects in both modes. Shared pet/owner passives follow the official identity convention and need testing on both recipients.

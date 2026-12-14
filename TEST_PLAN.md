@@ -8,6 +8,8 @@
 
 ## Interactive tests still pending
 
+**2.1.0 settings.** Open Options → Mod Manager from the title screen. Check TNCP Settings between the documentation and refresh buttons, English hover help, controller focus, all six controls, pending edits, Back, Restore Defaults and Apply. Reopen the panel and restart. Compare both cap states with the stock checkbox and test the warning using disposable saves. Check all four [background combinations](docs/SETTINGS.md), repeated class changes, Swiftblade's Quick Switch, PL4 versus PL5, retraining, and untrained equipment swaps with each penalty state. Test tree scaling in both states. Verify the underlying mod controls still work on return.
+
 **2.0.1 proficiency check.** Restart and confirm the plugin version in the BepInEx log. A Wizard (Hexer) with Level Cap 33 has one starting proficiency point. Inspect the Shields group for three shields and one No Proficiency button. Select the skip, then the actual Large Shield, then a normal weapon. Verify the summary and remaining points after each change, backtracking and reopening. Repeat on a controller. After skipping, verify that no Large Shield training is unlocked. Recheck the skip at character level 3.
 
 Use a clean profile and copied saves. Record build, other mods in order, class pair, level, combat mode, input, resolution, screenshots, log excerpts and result for each check. Preserve the original test record separately before regenerating reports.

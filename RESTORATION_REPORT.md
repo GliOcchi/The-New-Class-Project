@@ -1,6 +1,6 @@
-# The New Class Project 2.0.0 restoration report
+# The New Class Project 2.1.0 restoration report
 
-**Status on 2026-12-14** — private Windows test build. Four current installable or staging archives were prepared and verified. The manual core, cap and plugin were installed with BepInEx. The old Workshop subscriptions were removed after the initial profile settings failed to persist. Ability Tree 2.0.1 corrects the proficiency display and is pending a fresh interactive test. See [current state](PROJECT_CONTEXT.md) and [plugin checks](docs/evidence/2.0.1/unity.txt). No upload or merge was performed. Gameplay acceptance is pending.
+**Status on 2026-12-14** — private Windows test build. Five archives were verified, including the separate Workshop companion. The manual core, cap and plugin were installed with BepInEx. The old Workshop subscriptions were removed after the initial profile settings failed to persist. Version 2.1.0 adds the [native settings panel](docs/SETTINGS.md) and includes the 2.0.1 proficiency display fix. See [current state](PROJECT_CONTEXT.md) and [isolated tests](docs/evidence/2.1.0/unity.txt). No upload or merge was performed. Interactive acceptance is pending.
 
 ## Inputs and baseline
 
@@ -72,5 +72,5 @@ The optional first audit also runs inside the builder. For a new inspection work
 
 - `reports/baseline.json`, `og-graph.json`, `new-graph.json`, `changes.json` and `restored-graph.json` record source hashes, inventory changes, references, strings and icons.
 - `reports/progression.json`, `orphan-candidates.json`, `validation.json` and `validation.md` record overrides, repeated targets, background pairs, conditional paths and checks.
-- `reports/managed.json`, `loader.txt`, `unity.txt` and `layout.json` record actual parser and probe output. A compact evidence snapshot is kept under docs/evidence/2.0.0.
-- `reports/archives.json` and `releases/SHA256SUMS.txt` identify all four local archives. `reports/modal-tests.csv` is the 93-row combat checklist. The [interactive matrix](TEST_PLAN.md) remains open.
+- `reports/managed.json`, `loader.txt`, `unity.txt` and `layout.json` record parser and probe output. Compact snapshots are under docs/evidence/ by version. The optional `-ReferenceSaves` parameter of Prepare-UnityCheck.ps1 accepts a private backup directory for read-only level checks.
+- `reports/archives.json` and `releases/SHA256SUMS.txt` identify the current archives. `reports/modal-tests.csv` is the 93-row combat checklist. The [interactive matrix](TEST_PLAN.md) remains open.
