@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Ability Tree 2.0.1 private build
+
+- Filtered the two inactive No Proficiency buttons from the all-weapons grid. The selection summary uses the localized skip name instead of the shield category. Core data, proficiency points, saves and the cap are unchanged.
+
 ## Unreleased — 2.0.0 private build
 
 - Restored 93 trainable modals, three groups, No Proficiency, ability point and proficiency gates, -15 nonproficiency Accuracy, Pistol Whip variants and six in-place enchantment recipes. Added an optional event-driven Ability Tree plugin.

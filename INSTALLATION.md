@@ -15,7 +15,7 @@ The Workshop-Staging archive is a private alternative for future Workshop testin
 
 Use this for wide trees. The main override alone has no loader dependency. Obtain [BepInEx 5.4.23.6, Windows x64 Mono](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6) separately. Follow the [loader guide](https://docs.bepinex.dev/articles/user_guide/installation/index.html) and check any existing loader before adding files. Never overwrite an existing proxy DLL blindly.
 
-Extract **TNCP-2.0.0-Ability-Tree.7z** beside `PillarsOfEternityII.exe`. The expected path is `BepInEx/plugins/TNCP.AbilityTree/TNCP.AbilityTree.dll`. Check `BepInEx/LogOutput.log` for The New Class Project - Ability Tree and the message about watching the ability selection window. The plugin only adjusts the layout when the restored equipment marker is present. It does not install the mod.
+Extract **TNCP-2.0.1-Ability-Tree.7z** beside `PillarsOfEternityII.exe`. Replace the 2.0.0 DLL at `BepInEx/plugins/TNCP.AbilityTree/TNCP.AbilityTree.dll` if present. Keep just one copy in the plugin directory. On a fresh launch check `BepInEx/LogOutput.log` for The New Class Project - Ability Tree 2.0.1 and the No Proficiency message. The plugin adjusts wide trees and the No Proficiency buttons and summary. It requires the separate data override.
 
 ## Remove or roll back
 

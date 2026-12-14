@@ -1,6 +1,6 @@
 # The New Class Project 2.0.0 restoration report
 
-**Status on 2026-12-14** — private Windows test build. Four installable or staging archives were prepared and verified. After packaging, the maintainer authorized a local installation of the manual core, cap and plugin with BepInEx. Both Workshop entries were disabled in the profile without changing subscriptions or files. See [current state](PROJECT_CONTEXT.md). No upload or merge was performed. Gameplay acceptance is pending.
+**Status on 2026-12-14** — private Windows test build. Four current installable or staging archives were prepared and verified. The manual core, cap and plugin were installed with BepInEx. The old Workshop subscriptions were removed after the initial profile settings failed to persist. Ability Tree 2.0.1 corrects the proficiency display and is pending a fresh interactive test. See [current state](PROJECT_CONTEXT.md) and [plugin checks](docs/evidence/2.0.1/unity.txt). No upload or merge was performed. Gameplay acceptance is pending.
 
 ## Inputs and baseline
 

@@ -8,6 +8,8 @@
 
 ## Interactive tests still pending
 
+**2.0.1 proficiency check.** Restart and confirm the plugin version in the BepInEx log. A Wizard (Hexer) with Level Cap 33 has one starting proficiency point. Inspect the Shields group for three shields and one No Proficiency button. Select the skip, then the actual Large Shield, then a normal weapon. Verify the summary and remaining points after each change, backtracking and reopening. Repeat on a controller. After skipping, verify that no Large Shield training is unlocked. Recheck the skip at character level 3.
+
 Use a clean profile and copied saves. Record build, other mods in order, class pair, level, combat mode, input, resolution, screenshots, log excerpts and result for each check. Preserve the original test record separately before regenerating reports.
 
 1. **Creation and level-up.** Start with a Fighter and Wizard. Repeat Barbarian, Chanter, Cipher, Druid, Monk, Paladin, Priest, Ranger and Rogue. Create each added subclass listed in the [README](README.md) as a single class and in a pair. Include both class orders, a companion and a hired adventurer. Review Stormspeaker, Wild Mind, Watershaper, Sister of the Reaping Moon, Gunhawk and Frermas mes Canc Suolias. Confirm class-specific choices, valid tier access and upgrade links at every PL. Confirm the 29 background previews across seven cultures, exactly 17 choices per culture and two distinct grants at PL5, none at PL4. Cross-check the pairs in reports/progression.json.
