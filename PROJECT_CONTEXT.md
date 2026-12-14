@@ -1,0 +1,2 @@
+# The New Class Project 2.0
+Private restoration of Occhi's Deadfire class overhaul. Source snapshot NEW 1.9, Armakoir's OG reference and a preliminary JSON audit are under ../Mods Originais. Upstream Git baseline 10507e4 includes a later prerequisite fix. Work is on restoration/2.0. The game, its Managed assembly, official exports and Workshop copies of both projects are available for inspection. No in-game verification has been performed. Next, reproduce the inventory, implement the repairs and validate a removable override.
