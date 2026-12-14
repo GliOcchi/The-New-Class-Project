@@ -1,0 +1,22 @@
+{
+  "FileVersion": "5.1.0.266523",
+  "AssemblySHA256": "F2EFCF5FB9651FE61EBA85AAC6304883BE064C35BD76BF473CB935745D470A98",
+  "Profiles": [
+    {
+      "Profile": "The New Class Project",
+      "Files": 163,
+      "Objects": 1673
+    },
+    {
+      "Profile": "Workshop",
+      "Files": 163,
+      "Objects": 1673
+    },
+    {
+      "Profile": "The New Class Project - Level Cap 33",
+      "Files": 1,
+      "Objects": 7
+    }
+  ],
+  "Errors": []
+}

@@ -70,7 +70,7 @@ public sealed class UnityCheck : BaseUnityPlugin {
         }
     }
 
-    static bool BackgroundRule(OEIFormats.FlowCharts.ConditionalExpression expr) {
+    internal static bool BackgroundRule(OEIFormats.FlowCharts.ConditionalExpression expr) {
         foreach (var c in expr.Components) {
             var nested = c as OEIFormats.FlowCharts.ConditionalExpression;
             var call = c as OEIFormats.FlowCharts.ConditionalCall;
@@ -256,6 +256,7 @@ public sealed class UnityCheck : BaseUnityPlugin {
                     Progression(manager, log);
                 }
                 Layout(log);
+                SettingsCheck.Run(manager, dirs, log);
                 log.WriteLine("PASS");
                 code = 0;
             } catch (Exception error) { log.WriteLine(error); }

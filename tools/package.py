@@ -43,14 +43,22 @@ def package():
           "Repeat Test-GameData.ps1 on this game")
     dll = BUILD/"runtime"/PLUGIN
     check(digest(dll) == read(REPORT/"layout.json")["PluginSHA256"].lower(), "Repeat runtime/Test-Layout.ps1")
-    check((REPORT/"unity.txt").read_text("utf-8").strip().endswith("PASS"), "Repeat isolated Unity check")
+    evidence = (REPORT/"unity.txt").read_text("utf-8").strip()
+    check(evidence.endswith("PASS") and evidence.count("Settings mode ") == 4
+          and "Native Options fixture" in evidence and digest(dll) in evidence, "Repeat isolated Unity check")
+    # The companion installs beside the executable. Workshop owns the core
+    # separately, and the official BepInEx distribution remains a prerequisite.
+    cap = profile(CAP)
+    companion = {f"PillarsOfEternityII_Data/override/{name}": path for name,path in cap.items()}
+    companion[PLUGIN.as_posix()] = dll
     manifests = {
         "Manual": profile(CORE), "Workshop-Staging":profile(WORKSHOP),
-        "Level-Cap-33":profile(CAP), "Ability-Tree":{PLUGIN.as_posix():dll}}
+        "Level-Cap-33":cap, "Settings-and-Ability-Tree":{PLUGIN.as_posix():dll},
+        "Workshop-Companion":companion}
     RELEASE.mkdir(exist_ok=True)
     report = {}
     for label, files in manifests.items():
-        version = "2.0.1" if label == "Ability-Tree" else "2.0.0"
+        version = "2.0.0" if label == "Level-Cap-33" else "2.1.0"
         filename = RELEASE / f"TNCP-{version}-{label}.7z"
         stage = RELEASE / (uuid4().hex + ".7z")
         expected = {name:digest(path) for name,path in files.items()}

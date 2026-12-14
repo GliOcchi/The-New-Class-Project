@@ -1,0 +1,103 @@
+{
+  "Test": "Managed signatures and synthetic width calculation only",
+  "GameSHA256": "F2EFCF5FB9651FE61EBA85AAC6304883BE064C35BD76BF473CB935745D470A98",
+  "PluginSHA256": "66BB56D9A303810FD557887FDE8B0FD256D72F05B1030183550621D7E7E6A96A",
+  "References": [
+    "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "BepInEx, Version=5.4.23.6, Culture=neutral, PublicKeyToken=null",
+    "0Harmony, Version=2.9.0.0, Culture=neutral, PublicKeyToken=null",
+    "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "OEIFormats, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+    "Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed",
+    "System.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
+    "UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "Samples": [
+    {
+      "Width": 1546.3,
+      "Columns": 1,
+      "UnscaledRight": 70.0,
+      "Ratio": 1.0
+    },
+    {
+      "Width": 1546.3,
+      "Columns": 12,
+      "UnscaledRight": 895.0,
+      "Ratio": 1.0
+    },
+    {
+      "Width": 1546.3,
+      "Columns": 20,
+      "UnscaledRight": 1495.0,
+      "Ratio": 1.0
+    },
+    {
+      "Width": 1546.3,
+      "Columns": 21,
+      "UnscaledRight": 1570.0,
+      "Ratio": 0.9759873
+    },
+    {
+      "Width": 1546.3,
+      "Columns": 31,
+      "UnscaledRight": 2320.0,
+      "Ratio": 0.6604742
+    },
+    {
+      "Width": 1546.3,
+      "Columns": 42,
+      "UnscaledRight": 3145.0,
+      "Ratio": 0.4872178
+    },
+    {
+      "Width": 1546.3,
+      "Columns": 60,
+      "UnscaledRight": 4495.0,
+      "Ratio": 0.3408899
+    },
+    {
+      "Width": 1276.8,
+      "Columns": 1,
+      "UnscaledRight": 70.0,
+      "Ratio": 1.0
+    },
+    {
+      "Width": 1276.8,
+      "Columns": 12,
+      "UnscaledRight": 895.0,
+      "Ratio": 1.0
+    },
+    {
+      "Width": 1276.8,
+      "Columns": 20,
+      "UnscaledRight": 1495.0,
+      "Ratio": 0.84468234
+    },
+    {
+      "Width": 1276.8,
+      "Columns": 21,
+      "UnscaledRight": 1570.0,
+      "Ratio": 0.80433124
+    },
+    {
+      "Width": 1276.8,
+      "Columns": 31,
+      "UnscaledRight": 2320.0,
+      "Ratio": 0.5443104
+    },
+    {
+      "Width": 1276.8,
+      "Columns": 42,
+      "UnscaledRight": 3145.0,
+      "Ratio": 0.40152624
+    },
+    {
+      "Width": 1276.8,
+      "Columns": 60,
+      "UnscaledRight": 4495.0,
+      "Ratio": 0.2809344
+    }
+  ]
+}

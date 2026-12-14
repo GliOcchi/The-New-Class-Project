@@ -1,7 +1,8 @@
 # Stage only the Unity bootstrap files in a private, disposable workspace.
 param(
     [string] $GameData = $(if ($env:DEADFIRE_DATA) { $env:DEADFIRE_DATA } else { 'E:\Programas\Steam\steamapps\common\Pillars of Eternity II\PillarsOfEternityII_Data' }),
-    [string] $Loader = (Join-Path $PSScriptRoot '..\..\inspection\bepinex')
+    [string] $Loader = (Join-Path $PSScriptRoot '..\..\inspection\bepinex'),
+    [string] $ReferenceSaves = ''
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
@@ -26,9 +27,9 @@ if (!(Test-Path -LiteralPath $stage)) {
     }
     [void](New-Item -ItemType Directory -Path $plugins -Force)
 }
-@($GameData,(Join-Path $repo 'build\The New Class Project'),(Join-Path $repo 'build\The New Class Project - Level Cap 33')) | Set-Content -LiteralPath (Join-Path $stage tncp-test.txt) -Encoding utf8
+@($GameData,(Join-Path $repo 'build\The New Class Project'),(Join-Path $repo 'build\The New Class Project - Level Cap 33'),$ReferenceSaves) | Set-Content -LiteralPath (Join-Path $stage tncp-test.txt) -Encoding utf8
 Copy-Item -LiteralPath (Join-Path $repo 'build\runtime\BepInEx\plugins\TNCP.AbilityTree\TNCP.AbilityTree.dll') -Destination $plugins -Force
-$refs = @('Assembly-CSharp','UnityEngine','UnityEngine.CoreModule','Assembly-CSharp-firstpass','OEIFormats','OEICommon','Newtonsoft.Json') | ForEach-Object { "/reference:$managed\$_.dll" }
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:library "/out:$plugins\UnityCheck.dll" "/reference:$stage\BepInEx\core\BepInEx.dll" @refs (Join-Path $PSScriptRoot 'UnityCheck.cs')
+$refs = @('Assembly-CSharp','UnityEngine','UnityEngine.CoreModule','UnityEngine.UI','UnityEngine.UIModule','UnityEngine.TextRenderingModule','Assembly-CSharp-firstpass','OEIFormats','OEICommon','Newtonsoft.Json') | ForEach-Object { "/reference:$managed\$_.dll" }
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:library "/out:$plugins\UnityCheck.dll" "/reference:$stage\BepInEx\core\BepInEx.dll" @refs (Join-Path $PSScriptRoot 'UnityCheck.cs') (Join-Path $PSScriptRoot 'SettingsCheck.cs')
 if ($LASTEXITCODE -ne 0) {throw 'Failed to compile UnityCheck'}
 Write-Output "Prepared $stage"

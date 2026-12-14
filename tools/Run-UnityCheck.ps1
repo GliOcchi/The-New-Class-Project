@@ -22,5 +22,6 @@ $result=Get-Item -LiteralPath "$stage\result.txt"
 if ($result.LastWriteTime -lt $start) {throw 'No fresh test report'}
 Get-Content -LiteralPath $result.FullName -Tail 6
 if ((Get-Content -LiteralPath $result.FullName -Tail 1) -ne 'PASS') {throw 'Probe failed'}
-Copy-Item -LiteralPath $result.FullName -Destination "$root\reports\unity.txt"
+$stamp=(Get-FileHash -LiteralPath "$stage\BepInEx\plugins\TNCP.AbilityTree.dll").Hash.ToLowerInvariant()
+@("Plugin SHA256 $stamp") + (Get-Content -LiteralPath $result.FullName) | Set-Content -LiteralPath "$root\reports\unity.txt" -Encoding utf8
 Get-Content -LiteralPath "$stage\BepInEx\LogOutput.log" | Select-String 'Ability Tree|TNCP local validation|BepInEx 5' | ForEach-Object { $_.Line } | Set-Content -LiteralPath "$root\reports\loader.txt" -Encoding utf8

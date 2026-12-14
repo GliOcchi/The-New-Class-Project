@@ -1,0 +1,13 @@
+[Message:   BepInEx] BepInEx 5.4.23.6 - PillarsOfEternityII (14/12/2026 06:32:33)
+[Info   :   BepInEx] Loading [The New Class Project - Settings and Ability Tree 2.1.0]
+[Info   :The New Class Project - Settings and Ability Tree] TNCP Settings registered in Options > Mod Manager.
+[Info   :The New Class Project - Settings and Ability Tree] Watching the ability selection window for crowded trees.
+[Info   :The New Class Project - Settings and Ability Tree] Filtering inactive No Proficiency buttons and correcting the selection summary.
+[Info   :   BepInEx] Loading [TNCP local validation 1.0.0]
+[Info   :The New Class Project - Settings and Ability Tree] TNCP Settings attached to the native Mod Manager.
+[Info   :The New Class Project - Settings and Ability Tree] Settings saved. Restart Deadfire before loading a campaign after progression changes.
+[Info   :The New Class Project - Settings and Ability Tree] Applied TNCP progression settings to 11 class tables.
+[Info   :The New Class Project - Settings and Ability Tree] Settings saved. Restart Deadfire before loading a campaign after progression changes.
+[Info   :The New Class Project - Settings and Ability Tree] Applied TNCP progression settings to 11 class tables.
+[Info   :The New Class Project - Settings and Ability Tree] Settings saved. Restart Deadfire before loading a campaign after progression changes.
+[Info   :The New Class Project - Settings and Ability Tree] Applied TNCP progression settings to 11 class tables.
