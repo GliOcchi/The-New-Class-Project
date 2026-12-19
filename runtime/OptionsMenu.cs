@@ -147,7 +147,7 @@ namespace TNCP
             for (int i = 0; i < toggles.Length; i++)
             {
                 int index = i;
-                float y = 181 - 55 * i;
+                float y = 178 - 66 * i;
                 var label = Label("Option " + i, Settings.Titles[i], -159, y, 644, 42, 23);
                 var toggle = Button(page.transform, "On", 303, y, 200, () => Toggle(index));
                 toggle.name = "TNCP " + Settings.Titles[i];
@@ -174,10 +174,7 @@ namespace TNCP
 
         private void ShowEntry()
         {
-            bool show = !GameState.IsInGameSession && ModManager.GetAllModData().Any(mod =>
-                mod.Exists && mod.Enabled && mod.Manifest?.Title != null &&
-                mod.Manifest.Title.TryGetValue("en", out var title) && title == "The New Class Project" &&
-                mod.Manifest.ModVersion?.StartsWith("2.",StringComparison.Ordinal) == true);
+            bool show = !GameState.IsInGameSession && Settings.ActiveCore != null;
             docs.localPosition = show ? new Vector3(-311,0,0) : docsPosition;
             source.transform.localPosition = show ? new Vector3(311,0,0) : refreshPosition;
             docs.localScale = show ? new Vector3(.9f,1,1) : docsScale;
@@ -273,15 +270,13 @@ namespace TNCP
 
         private void Explain(int i)
         {
-            help.text = i == Settings.Cap && Settings.CapMod == null
-                ? "Install The New Class Project - Level Cap 33 to enable this option." : Settings.Help[i];
+            help.text = Settings.Help[i];
         }
 
         private void Toggle(int i)
         {
             if (busy) return;
             Explain(i);
-            if (i == Settings.Cap && Settings.CapMod == null) return;
             pending[i] = !pending[i];
             Refresh();
         }
@@ -290,7 +285,7 @@ namespace TNCP
         {
             if (busy) return;
             for (int i = 0; i < pending.Length; i++)
-                pending[i] = i != Settings.Cap || Settings.CapMod != null;
+                pending[i] = true;
             Refresh();
         }
 
@@ -299,22 +294,21 @@ namespace TNCP
             confirming = false;
             ButtonLabel(apply).text = "Apply";
             for (int i = 0; i < pending.Length; i++)
-                ButtonLabel(toggles[i]).text = (i == Settings.Cap && Settings.CapMod == null)
-                    ? "Not installed" : (pending[i] ? "On" : "Off");
+                ButtonLabel(toggles[i]).text = pending[i] ? "On" : "Off";
             status.text = pending.SequenceEqual(Settings.Read()) ? "Settings apply to all campaigns." : "Unsaved changes";
         }
 
         private void Apply()
         {
             if (busy || GameState.IsInGameSession) return;
-            if (!pending[Settings.Cap] && Settings.CapMod?.Enabled == true && !confirming)
+            if (!pending[Settings.Cap] && Settings.RaisedCap && !confirming)
             {
                 StartCoroutine(CheckSaves());
                 return;
             }
             try
             {
-                bool progression = !Settings.Read().Take(Settings.Scale).SequenceEqual(pending.Take(Settings.Scale));
+                bool progression = !Settings.Read().SequenceEqual(pending);
                 Settings.Apply(pending);
                 Refresh();
                 status.text = progression ? "Saved. Restart Deadfire before loading or starting a campaign." : "Settings saved.";

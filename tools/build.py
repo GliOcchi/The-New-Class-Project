@@ -12,7 +12,8 @@ import restore
 
 CORE = "The New Class Project"
 WORKSHOP = "Workshop"
-CAP = "The New Class Project - Level Cap 33"
+VERSION = "2.2.0"
+CAP_DATA = "general/tncp_level_33.json"
 LEVELS = "general/levelcapraise.gamedatabundle"
 
 
@@ -34,13 +35,13 @@ def build():
     classes.restore(main, og, vanilla)
     proficiencies.restore(main, og, vanilla)
     restore.narrow_tables(main, vanilla)
-    cap = {LEVELS: main.pop(LEVELS)}
+    # Deadfire discovers every *.gamedatabundle recursively. The plugin loads
+    # the same seven partial overrides explicitly when the setting is on.
+    cap = main.pop(LEVELS)
     manifest = read(NEW / "manifest.json")
-    manifest.update(ModVersion="2.1.0", SupportedGameVersion={"Min": "5.1.0", "Max": "5.1.0"},
+    manifest.update(ModVersion=VERSION, SupportedGameVersion={"Min": "5.1.0", "Max": "5.1.0"},
                     Url="https://github.com/GliOcchi/The-New-Class-Project",
-                    Description={"en": "Expanded classes, backgrounds, spells and proficiencies. The optional BepInEx plugin adds TNCP Settings to the Mod Manager."})
-    optional = {**manifest, "ModVersion": "2.0.0", "Title": {"en": CAP}, "SteamItemID": 0,
-                "Description": {"en": "Optional level 33 progression for The New Class Project. Includes class power, spell slots, Empower and proficiency point progression."}}
+                    Description={"en": "Expanded classes, backgrounds, spells and proficiencies. The BepInEx plugin adds automatic tree scaling and TNCP Settings, including Level Cap 33."})
     BUILD.mkdir(exist_ok=True)
     # Python 3.13+ private temp ACLs survive rename on Windows and can prevent
     # the player running under another account from reading a staged override.
@@ -51,11 +52,10 @@ def build():
             bundles = deepcopy(main)
             target = stage / profile
             assets.restore(bundles, og, vanilla, NEW, OG, target, GAME, workshop=profile == WORKSHOP)
-            emit(target, bundles, manifest)
+            emit(target, {**bundles, CAP_DATA: cap}, manifest)
             print(profile, sum(bool(g) for g in bundles.values()), "bundles,", sum(map(len, bundles.values())), "objects")
-        emit(stage / CAP, cap, optional)
         # Replace only named, generated outputs under this checkout.
-        for profile in (CORE, WORKSHOP, CAP):
+        for profile in (CORE, WORKSHOP):
             target = BUILD / profile
             if target.exists():
                 if target.resolve() != ROOT / "build" / profile or not (target / "manifest.json").is_file():

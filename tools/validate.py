@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 
 from data import BUILD, CS, GAME, GUID, NEW, OG, REPORT, ZERO, index, load, objects, read, refs, rows, walk, write_json
 from data import vanilla_data
-from build import CAP, CORE, LEVELS, WORKSHOP
+from build import CAP_DATA, CORE, LEVELS, VERSION, WORKSHOP
 from audit import inventory, compare
 from restore import SPLITS, WOUNDING, ACCURATE, PROTECTIVE
 import assets
@@ -171,9 +171,6 @@ def validate():
     vanilla, exports = vanilla_data()
     decl = schema()
     old, new = load(OG, legacy=True), load(NEW, legacy=True)
-    optional = load(BUILD / CAP)
-    check(optional == {LEVELS:new[LEVELS]}, "Level 33 module drift")
-    check(read(BUILD / CAP / "manifest.json")["SteamItemID"] == 0, "Optional ID")
     summary = {"official_ids":len(vanilla), "official_files":len(list(GAME.glob("*exported/design/gamedata/*.gamedatabundle"))),
                "assembly_sha256":hashlib.sha256((GAME/"Managed/Assembly-CSharp.dll").read_bytes()).hexdigest(),
                "profiles":{}}
@@ -182,10 +179,12 @@ def validate():
     for profile in (CORE, WORKSHOP):
         target = BUILD / profile
         manifest = read(target / "manifest.json")
-        check(manifest["SteamItemID"] == 2069852198 and "rest instead" not in manifest["Description"]["en"], "Metadata")
+        check(manifest["ModVersion"] == VERSION and manifest["SteamItemID"] == 2069852198, "Metadata")
+        optional = {CAP_DATA:read(target / CAP_DATA)["GameDataObjects"]}
+        check(optional[CAP_DATA] == new[LEVELS] and len(optional[CAP_DATA]) == 7, "Integrated cap drift")
         bundles = load(target)
         both = bundles | optional
-        check(LEVELS not in bundles, "Optional cap is present in core")
+        check(LEVELS not in bundles, "Cap must not be loaded by the native bundle scan")
         check_schema(both, vanilla, decl)
         ids = index(both)
         check(all(len(x) == 1 for x in ids.values()), "Duplicate GUID in combined build")

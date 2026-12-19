@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from data import BUILD, REPORT, ROOT, read, write_json
-from build import CORE, WORKSHOP, CAP
+from build import CAP_DATA, CORE, VERSION, WORKSHOP
 from validate import check, validate
 import py7zr
 
@@ -19,20 +19,19 @@ def digest(file):
 
 def profile(folder):
     result = {}
-    destination = CAP if folder == CAP else CORE
     root = BUILD / folder
     for path in sorted(root.rglob("*")):
         if not path.is_file():
             continue
         relative = path.relative_to(root)
         key = relative.as_posix()
-        allowed = (path.suffix == ".gamedatabundle" or key == "manifest.json"
+        allowed = (path.suffix == ".gamedatabundle" or key in {"manifest.json", CAP_DATA}
                    or key.startswith("localized/") and path.suffix == ".stringtable"
                    or key.startswith("gui/icons/") and path.suffix == ".png"
                    or key in {"atlases/ItemIcons.txt", "atlases/ItemIcons.png",
                               "atlases/SpellAbilityIcons.txt", "atlases/SpellAbilityIcons.png"})
         check(allowed and path.resolve().is_relative_to(root.resolve()), f"Unexpected payload {key}")
-        result[f"{destination}/{key}"] = path
+        result[f"{CORE}/{key}"] = path
     return result
 
 
@@ -43,23 +42,24 @@ def package():
           "Repeat Test-GameData.ps1 on this game")
     dll = BUILD/"runtime"/PLUGIN
     check(digest(dll) == read(REPORT/"layout.json")["PluginSHA256"].lower(), "Repeat runtime/Test-Layout.ps1")
-    evidence = (REPORT/"unity.txt").read_text("utf-8").strip()
-    check(evidence.endswith("PASS") and evidence.count("Settings mode ") == 4
-          and "Native Options fixture" in evidence and digest(dll) in evidence, "Repeat isolated Unity check")
-    # The companion installs beside the executable. Workshop owns the core
-    # separately, and the official BepInEx distribution remains a prerequisite.
-    cap = profile(CAP)
-    companion = {f"PillarsOfEternityII_Data/override/{name}": path for name,path in cap.items()}
-    companion[PLUGIN.as_posix()] = dll
+    for label, name in ((CORE, "unity.txt"), (WORKSHOP, "unity-workshop.txt")):
+        evidence = (REPORT/name).read_text("utf-8").strip()
+        caps = [line.split()[-1] for line in evidence.splitlines() if line.startswith("Single installed core, startup level ")]
+        check(caps == ["33","20","33"] and evidence.splitlines().count("PASS") == 3 and evidence.endswith("PASS")
+              and f"Core folder: {label}\n" in evidence and evidence.count("Settings mode ") == 4
+              and "Native Options fixture: five toggles" in evidence and "Integrated cap guard:" in evidence
+              and digest(dll) in evidence, f"Repeat isolated Unity check for {label}")
+    # The complete manual package and the Workshop companion both extract
+    # beside the executable. BepInEx itself remains a separate prerequisite.
+    companion = {PLUGIN.as_posix():dll}
+    manual = {f"PillarsOfEternityII_Data/override/{name}": path for name,path in profile(CORE).items()}
     manifests = {
-        "Manual": profile(CORE), "Workshop-Staging":profile(WORKSHOP),
-        "Level-Cap-33":cap, "Settings-and-Ability-Tree":{PLUGIN.as_posix():dll},
+        "Manual": manual | companion, "Workshop-Staging":profile(WORKSHOP),
         "Workshop-Companion":companion}
     RELEASE.mkdir(exist_ok=True)
     report = {}
     for label, files in manifests.items():
-        version = "2.0.0" if label == "Level-Cap-33" else "2.1.0"
-        filename = RELEASE / f"TNCP-{version}-{label}.7z"
+        filename = RELEASE / f"TNCP-{VERSION}-{label}.7z"
         stage = RELEASE / (uuid4().hex + ".7z")
         expected = {name:digest(path) for name,path in files.items()}
         with py7zr.SevenZipFile(stage, mode="x") as archive:

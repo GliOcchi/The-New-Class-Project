@@ -12,10 +12,11 @@ $results = [ordered]@{
     Profiles = @()
     Errors = @()
 }
-foreach ($profile in @('The New Class Project','Workshop','The New Class Project - Level Cap 33')) {
+foreach ($profile in @('The New Class Project','Workshop')) {
     $folder = Join-Path $root "build\$profile"
     $files = @(Get-ChildItem -LiteralPath $folder -File -Recurse -Filter '*.gamedatabundle')
     if ($files.Count -eq 0) { throw "No GameData in $profile" }
+    $files += Get-Item -LiteralPath (Join-Path $folder 'general\tncp_level_33.json')
     $total = 0
     foreach ($file in $files) {
         try {

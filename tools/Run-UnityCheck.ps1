@@ -1,27 +1,42 @@
-# Run the test copy only. The data probe is complete before any campaign starts.
+# Each pass starts a new private player. Only the settings file crosses restarts.
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $stage=Join-Path $root 'build\UnityCheck'
 $exe=Join-Path $stage 'PillarsOfEternityII.exe'
-if (!(Test-Path -LiteralPath "$stage\tncp-test.txt") -or !(Test-Path -LiteralPath "$stage\BepInEx\plugins\UnityCheck.dll")) {throw 'Test harness not staged'}
-$test=Start-Process -FilePath $exe -WorkingDirectory $stage -ArgumentList '-batchmode','-nographics','-silent-crashes','-tncp-isolated-check','-logFile','UnityCheck.log' -WindowStyle Hidden -PassThru
-$start=$test.StartTime
-for ($i=0; $i -lt 180 -and !$test.HasExited; $i++) {
-    Start-Sleep -Milliseconds 300
-    $result=Get-Item -LiteralPath "$stage\result.txt" -ErrorAction SilentlyContinue
-    if ($result -and $result.LastWriteTime -ge $start -and ((Get-Content -LiteralPath $result.FullName -Raw) -match 'PASS|Exception:')) {break}
+foreach ($file in @('tncp-test.txt','BepInEx\plugins\UnityCheck.dll','BepInEx\patchers\OfflineProfile.dll')) {
+    if (!(Test-Path -LiteralPath (Join-Path $stage $file))) { throw "Missing probe file $file" }
 }
-# The Unity bootstrap can wait on its own shutdown after Environment.Exit.
-# Dispose only the player instance started above and only in this workspace.
-if (!$test.WaitForExit(2500) -and $test.Path -eq $exe) {
-    Stop-Process -InputObject $test -Force
-    [void]$test.WaitForExit(5000)
-    Write-Output 'Stopped isolated player after probe or timeout.'
-}
-$result=Get-Item -LiteralPath "$stage\result.txt"
-if ($result.LastWriteTime -lt $start) {throw 'No fresh test report'}
-Get-Content -LiteralPath $result.FullName -Tail 6
-if ((Get-Content -LiteralPath $result.FullName -Tail 1) -ne 'PASS') {throw 'Probe failed'}
+$suffix = if ((Split-Path -Leaf (Get-Content -LiteralPath "$stage\tncp-test.txt")[1]) -eq 'Workshop') {'-workshop'} else {''}
 $stamp=(Get-FileHash -LiteralPath "$stage\BepInEx\plugins\TNCP.AbilityTree.dll").Hash.ToLowerInvariant()
-@("Plugin SHA256 $stamp") + (Get-Content -LiteralPath $result.FullName) | Set-Content -LiteralPath "$root\reports\unity.txt" -Encoding utf8
-Get-Content -LiteralPath "$stage\BepInEx\LogOutput.log" | Select-String 'Ability Tree|TNCP local validation|BepInEx 5' | ForEach-Object { $_.Line } | Set-Content -LiteralPath "$root\reports\loader.txt" -Encoding utf8
+$report=@("Plugin SHA256 $stamp")
+$loader=@()
+foreach ($pass in @('first','level20','level33')) {
+    $argsList=@('-batchmode','-nographics','-silent-crashes','-tncp-isolated-check',"-tncp-$pass",'-logFile','UnityCheck.log')
+    $test=Start-Process -FilePath $exe -WorkingDirectory $stage -ArgumentList $argsList -WindowStyle Hidden -PassThru
+    $start=$test.StartTime
+    for ($i=0; $i -lt 400 -and !$test.HasExited; $i++) {
+        Start-Sleep -Milliseconds 300
+        $result=Get-Item -LiteralPath "$stage\result.txt" -ErrorAction SilentlyContinue
+        if ($result -and $result.LastWriteTime -ge $start -and
+            ((Get-Content -LiteralPath $result.FullName -Tail 1) -cin @('PASS','FAIL'))) {break}
+    }
+    # Only the disposable instance can hang at Unity shutdown after Environment.Exit.
+    if (!$test.WaitForExit(2500) -and $test.Path -eq $exe) {
+        Stop-Process -InputObject $test -Force
+        if (!$test.WaitForExit(5000)) {throw 'Test process did not stop'}
+    }
+    $result=Get-Item -LiteralPath "$stage\result.txt"
+    if ($result.LastWriteTime -lt $start) {throw 'No fresh test report'}
+    $lines=Get-Content -LiteralPath $result.FullName
+    if ($lines[-1] -cne 'PASS') {
+        $lines | Select-Object -Last 10
+        throw "Probe failed or incomplete on $pass"
+    }
+    $log=Get-Content -LiteralPath "$stage\BepInEx\LogOutput.log"
+    if ($log -match '\[(Error|Fatal)\s*:') {throw "Check the BepInEx log for $pass"}
+    $lines | Select-String 'Single installed|Integrated cap|Native Options|^PASS$'
+    $report+=@("Run $pass")+$lines
+    $loader+=@("Run $pass")+@($log | Where-Object {$_ -match 'Ability Tree|TNCP local validation|BepInEx 5'})
+}
+$report | Set-Content -LiteralPath "$root\reports\unity$suffix.txt" -Encoding utf8
+$loader | Set-Content -LiteralPath "$root\reports\loader$suffix.txt" -Encoding utf8

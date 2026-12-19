@@ -17,20 +17,18 @@ namespace TNCP
 {
     internal static class Settings
     {
-        internal const int Restrictions = 0, Bonuses = 1, Cap = 2, Training = 3, Accuracy = 4, Scale = 5;
+        internal const int Restrictions = 0, Bonuses = 1, Cap = 2, Training = 3, Accuracy = 4;
         internal static readonly string[] Titles = {
             "Background Passive Restrictions", "Background Bonus Passives", "Level Cap 33",
-            "Weapon Proficiency Restrictions", "Unproficient Weapon Accuracy Penalty", "Ability Tree Auto Scaling"
+            "Weapon Proficiency Restrictions", "Unproficient Weapon Accuracy Penalty"
         };
         internal static readonly string[] Help = {
             "On: your background determines which passives you can learn. Off: spend ability points on other background passives at Power Level 5.",
             "On: gain your two background passives for free at Power Level 5. Off: they cost normal ability points. Previously learned passives are kept.",
-            "Switch between the standard level 20 progression and Level Cap 33. This also changes proficiency points, class power, Empower and spell slots.",
+            "On: progress to level 33. Off: use standard level 20 progression. Changes proficiency points, class power, Empower and spell slots. Restart Deadfire after applying.",
             "On: you need the matching proficiency to train weapon abilities. Off: you can train them without it. Equipment, power levels and point costs still apply.",
-            "Apply a -15 Accuracy penalty to eligible attacks made without the matching proficiency. This is independent of weapon ability training.",
-            "Fit crowded ability trees into the selection window. Turn this off to use the native scale. Wide trees may clip at the right edge."
+            "Apply a -15 Accuracy penalty to eligible attacks made without the matching proficiency. This is independent of weapon ability training."
         };
-        internal const string CapFolder = "The New Class Project - Level Cap 33";
         private static readonly Guid Penalty = new Guid("8ac7958e-d541-42af-9fab-712549730a54");
         private static readonly Guid AccuracyEffect = new Guid("da9a4870-1c9c-4304-bb89-064ddf14b2ef");
         private static readonly Guid Marker = new Guid("1accc1df-3a42-508d-9afa-f5439086e0b7");
@@ -40,17 +38,19 @@ namespace TNCP
         private static ConfigFile config;
         internal static ManualLogSource Log;
         private static Action<Equippable, GameObject> grant;
-        internal static bool AutoScale => entries[Scale].Value;
+        internal static bool RaisedCap => entries[Cap].Value;
+        internal static ModData ActiveCore => ModManager.GetAllModData().FirstOrDefault(mod =>
+            mod.Enabled && mod.Manifest?.Title != null && mod.Manifest.Title.TryGetValue("en", out var title) &&
+            title == "The New Class Project" && mod.Manifest.ModVersion?.StartsWith("2.",StringComparison.Ordinal) == true &&
+            mod.Exists);
         private static bool allowUntrained;
-        internal static ModData CapMod => ModManager.TryGetModByFolderName(CapFolder, out var mod) && mod.Exists ? mod : null;
 
         internal static void Start(ConfigFile file, ManualLogSource logger, Harmony harmony)
         {
             config = file;
             Log = logger;
             for (int i = 0; i < Titles.Length; i++)
-                if (i != Cap) entries[i] = file.Bind("Settings", Titles[i], true, Help[i]);
-            // Level Cap 33 is already persisted by Deadfire. Never keep two conflicting switches.
+                entries[i] = file.Bind("Settings", Titles[i], true, Help[i]);
             grant = AccessTools.MethodDelegate<Action<Equippable, GameObject>>(
                 AccessTools.DeclaredMethod(typeof(Equippable), "GrantProficiencyAbility", new[]{typeof(GameObject)}));
             harmony.Patch(AccessTools.DeclaredMethod(typeof(GameDataManager), "UpdateAllReferences", Type.EmptyTypes),
@@ -66,40 +66,27 @@ namespace TNCP
             Log.LogInfo("TNCP Settings registered in Options > Mod Manager.");
         }
 
-        internal static bool[] Read()
-        {
-            var result = new bool[Titles.Length];
-            for (int i = 0; i < result.Length; i++)
-                result[i] = i == Cap ? CapMod?.Enabled == true : entries[i].Value;
-            return result;
-        }
+        internal static bool[] Read() => entries.Select(entry => entry.Value).ToArray();
 
         internal static void Apply(bool[] desired)
         {
             if (GameState.IsInGameSession) throw new InvalidOperationException("Return to the main menu.");
             var previous = Read();
-            var cap = CapMod;
+            if (desired.SequenceEqual(previous)) return;
             bool auto = config.SaveOnConfigSet;
             try
             {
                 config.SaveOnConfigSet = false;
                 for (int i = 0; i < desired.Length; i++)
-                    if (i != Cap) entries[i].Value = desired[i];
+                    entries[i].Value = desired[i];
                 config.Save();
-                if (desired[Cap] != previous[Cap])
-                {
-                    if (cap == null) throw new InvalidOperationException("Level Cap 33 is missing.");
-                    ModManager.SetEnabled(cap.FolderName, desired[Cap]);
-                    if (!ModManager.SaveConfiguration()) throw new IOException("Deadfire could not save the mod list.");
-                }
-                if (Enumerable.Range(0, Scale).Any(i => desired[i] != previous[i])) ModManager.ReloadMods();
+                ModManager.ReloadMods();
                 Log.LogInfo("Settings saved. Restart Deadfire before loading a campaign after progression changes.");
             }
             catch
             {
                 for (int i = 0; i < previous.Length; i++)
-                    if (i != Cap) entries[i].Value = previous[i];
-                if (cap != null && cap.Enabled != previous[Cap]) ModManager.SetEnabled(cap.FolderName, previous[Cap]);
+                    entries[i].Value = previous[i];
                 config.Save();
                 throw;
             }
@@ -110,9 +97,24 @@ namespace TNCP
         {
             // At this boundary the override bundles are merged. The game resolves
             // all new rows in its normal pass.
-            if (__instance.GetGameDataObject(Marker) == null) return;
+            // A disabled mod's objects survive until ClearDeadGameDataObjects.
+            if (__instance.GetGameDataObject(Marker)?.IsAlive != true) return;
+            var core = ActiveCore;
+            if (core == null) return;
             try
             {
+                if (RaisedCap)
+                {
+                    // This file lives in the active core, outside Deadfire's automatic
+                    // *.gamedatabundle scan. LoadJson merges partial fields in place.
+                    var path = Path.Combine(core.AbsoluteDirectory, "general", "tncp_level_33.json");
+                    if (!File.Exists(path)) throw new FileNotFoundException("Install the TNCP 2.2.0 core.", path);
+                    var cap = GameDataBundle.LoadJson(path, __instance);
+                    if (cap.DataObjects.Count != 0 ||
+                        __instance.GetFirstObjectOfTypeFound<GlobalGameSettingsGameData>()?.BasePlayerLevelCap != 33)
+                        throw new InvalidDataException("Level Cap 33 did not match the loaded game data.");
+                    Log.LogInfo("Level Cap 33 applied from the TNCP core.");
+                }
                 Configure(__instance, entries[Restrictions].Value, entries[Bonuses].Value,
                           entries[Training].Value, entries[Accuracy].Value);
             }

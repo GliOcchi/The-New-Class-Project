@@ -9,11 +9,11 @@ using Game.UI;
 using HarmonyLib;
 using UnityEngine;
 
-[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
 
 namespace TNCP
 {
-    [BepInPlugin(Id, "The New Class Project - Settings and Ability Tree", "2.1.0")]
+    [BepInPlugin(Id, "The New Class Project - Settings and Ability Tree", "2.2.0")]
     [BepInProcess("PillarsOfEternityII.exe")]
     public sealed class AbilityTree : BaseUnityPlugin
     {
@@ -97,7 +97,7 @@ namespace TNCP
 
         private static void AfterReload(UICharacterAbilityTreeGetter __instance)
         {
-            if (!instance || instance.failed || !Settings.AutoScale) return;
+            if (!instance || instance.failed) return;
             try
             {
                 var next = __instance.ParentTable;
@@ -118,7 +118,7 @@ namespace TNCP
         {
             // A class change can rebuild three trees and reposition the table
             // several times. Observe their final bounds once without rebuilding.
-            if (queued || failed || !Settings.AutoScale || !isActiveAndEnabled || !table || !table.isActiveAndEnabled) return;
+            if (queued || failed || !isActiveAndEnabled || !table || !table.isActiveAndEnabled) return;
             queued = true;
             StartCoroutine(AfterLayout());
         }
@@ -127,7 +127,7 @@ namespace TNCP
         {
             yield return new WaitForEndOfFrame();
             queued = false;
-            if (!table || !table.isActiveAndEnabled || !Settings.AutoScale) yield break;
+            if (!table || !table.isActiveAndEnabled) yield break;
             try { Fit(); }
             catch (Exception e) { StopFitting(e); }
             finally { nodes.Clear(); }

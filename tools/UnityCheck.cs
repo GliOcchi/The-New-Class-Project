@@ -21,6 +21,7 @@ public sealed class UnityCheck : BaseUnityPlugin {
 
     static void Load(GameDataManager manager, string path, bool partial) {
         GameDataBundle bundle = GameDataBundle.LoadJson(path, partial ? manager : null);
+        if (partial) foreach (var obj in bundle.DataObjects) OfflineCheck.ModIds.Add(obj.ID);
         manager.OverrideGameDataObjects(bundle.DataObjects);
     }
 
@@ -242,6 +243,12 @@ public sealed class UnityCheck : BaseUnityPlugin {
             log.AutoFlush = true;
             try {
                 string[] dirs = File.ReadAllLines(marker);
+                OfflineCheck.VerifyIsolation(root);
+                var args=Environment.GetCommandLineArgs();
+                bool cap=!args.Contains("-tncp-level20");
+                bool final=args.Contains("-tncp-level33");
+                if(cap && !final) SettingsCheck.RestoreProbeDefaults(root,log);
+                log.WriteLine("Core folder: " + Path.GetFileName(dirs[1]));
                 var manager = new GameDataManager();
                 var files = Directory.GetDirectories(dirs[0], "*exported").OrderBy(s => s)
                     .SelectMany(d => Directory.GetFiles(Path.Combine(d,"design/gamedata"),"*.gamedatabundle")).ToArray();
@@ -249,17 +256,26 @@ public sealed class UnityCheck : BaseUnityPlugin {
                 manager.UpdateAllReferences();
                 log.WriteLine("Unity " + Application.unityVersion + " official files " + files.Length
                     + " objects " + manager.GetGameDataObjects().Count());
-                foreach (int i in new[]{1,2}) {
-                    foreach (string path in Directory.GetFiles(dirs[i],"*.gamedatabundle",SearchOption.AllDirectories).OrderBy(s=>s))
-                        Load(manager, path, true);
-                    Check(manager, log, i == 2);
+                if(manager.GetGameDataObjects().OfType<GlobalGameSettingsGameData>().Single().BasePlayerLevelCap!=20)
+                    throw new Exception("Plugin raised the cap without the TNCP core");
+                var core=ModManager.GetAllModData().Single();
+                if(!core.Exists || !core.Enabled || !String.Equals(Path.GetFullPath(core.AbsoluteDirectory),
+                    Path.GetFullPath(dirs[1]),StringComparison.OrdinalIgnoreCase))
+                    throw new Exception("Deadfire did not discover the staged TNCP core");
+                log.WriteLine("Native mod discovery: one enabled core, version "+core.Manifest.ModVersion);
+                foreach (string path in Directory.GetFiles(dirs[1],"*.gamedatabundle",SearchOption.AllDirectories).OrderBy(s=>s))
+                    Load(manager, path, true);
+                Check(manager,log,cap);
+                log.WriteLine("Single installed core, startup level "+(cap?33:20));
+                if(!final) {
                     Progression(manager, log);
+                    OfflineCheck.Run(manager, log, cap);
+                    if(cap) Layout(log);
+                    SettingsCheck.Run(manager, dirs, log, core, cap);
                 }
-                Layout(log);
-                SettingsCheck.Run(manager, dirs, log);
                 log.WriteLine("PASS");
                 code = 0;
-            } catch (Exception error) { log.WriteLine(error); }
+            } catch (Exception error) { log.WriteLine(error); log.WriteLine("FAIL"); }
         }
         // End only the disposable command-line player before any campaign loads.
         Environment.Exit(code);
